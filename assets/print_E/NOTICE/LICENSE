@@ -1,0 +1,10 @@
+This project is open source hardware.
+
+  Hardware: CAD source, STEP/STL, drawings (cad/, stl/, step/, docs/diagrams/)   CERN-OHL-W-2.0    LICENSES/CERN-OHL-W-2.0.txt
+  Code (swap/, sim/)                                                             GPL-3.0-or-later  LICENSES/GPL-3.0.txt
+  Documentation and data (docs/ text, data/, README)                             CC BY 4.0         LICENSES/CC-BY-4.0.txt
+
+SPDX-License-Identifier (hardware): CERN-OHL-W-2.0
+Source location: https://github.com/chaseab/so101-toolchanger
+
+Copyright (c) 2026 Chase Bonfiglio / Logic Frame Co

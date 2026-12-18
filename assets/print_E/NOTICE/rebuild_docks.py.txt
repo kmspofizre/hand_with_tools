@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: CERN-OHL-W-2.0
+# SO-101 tool changer, original (c) 2026 Chase Bonfiglio / Logic Frame Co
+# Source https://github.com/chaseab/so101-toolchanger
+# 2026-12-15. Rebuild the otherwise inaccessible countersinks in frame and bars.
+# Use numpy>=1.26 and shapely>=2.1, GEOS>=3.10.
+# python3 rebuild_docks.py SOURCE_FOLDER OUTPUT_FOLDER
+# Source files from the original release or the named upstream STLs are accepted.
+import sys, hashlib
+from pathlib import Path
+import numpy as np
+from shapely import constrained_delaunay_triangles, Polygon, build_area, MultiLineString
+from collections import Counter
+
+binary_stl = np.dtype([('n','<f4',(3,)),('v','<f4',(3,3)),('b','<u2')])
+def read(path):
+    raw=Path(path).read_bytes()
+    assert len(raw)==84+50*int.from_bytes(raw[80:84],'little')
+    return np.frombuffer(raw,offset=84,dtype=binary_stl)['v'].astype(float)
+def write(parts,path):
+    tri=np.vstack(parts).astype('f4').astype(float)
+    cross=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    area2=np.linalg.norm(cross,axis=1)
+    assert np.min(area2)>1e-8
+    data=np.zeros(len(tri),dtype=binary_stl)
+    data['v']=tri
+    data['n']=cross/area2[:,None]
+    head=b'SO101 - countersinks, 15 Dec 2026 - original Chase Bonfiglio, CERN-OHL-W-2.0'
+    content=head.ljust(80,b' ')+len(data).to_bytes(4,'little')+data.tobytes()
+    Path(path).write_bytes(content)
+    print(path, len(tri),hashlib.sha256(content).hexdigest())
+def ring(u,c,z,r,replace_z=None):
+    rad=np.linalg.norm(u[:,:2]-c,axis=1)
+    p=u[(np.abs(u[:,2]-z)<1e-4)&(np.abs(rad-r)<1e-4)].copy()
+    assert len(p)==126,(len(p),c,z,r)
+    a=np.arctan2(p[:,1]-c[1],p[:,0]-c[0])
+    p=p[np.argsort(a%(2*np.pi))]
+    if replace_z is not None:p[:,2]=replace_z
+    return p
+def wall(a,b):
+    # Cavities seen from inside: the start and end loops are CCW in XY.
+    j=np.argmin(np.linalg.norm(b[:,:2]-a[0,:2],axis=1))
+    b=np.roll(b,-j,axis=0)
+    an,bn=np.roll(a,-1,axis=0),np.roll(b,-1,axis=0)
+    return np.concatenate([np.stack([a,an,bn],axis=1),np.stack([a,bn,b],axis=1)])
+def topface(top,centers):
+    # Retain exact edge vertices on the outside, the large foot opening and
+    # every heat-set insert bore. Only the four corner loops have changed.
+    u,f=np.unique(top.reshape(-1,3),axis=0,return_inverse=True)
+    f=f.reshape(-1,3)
+    edges=Counter(tuple(sorted(edge)) for edge in f[:,[[0,1],[1,2],[2,0]]].reshape(-1,2))
+    bounds=np.array([e for e in edges if edges[e]==1])
+    for c,repl in centers:
+        idx=np.where(np.linalg.norm(u[:,:2]-c,axis=1)<2.251)[0]
+        assert len(idx)==len(repl)
+        a=np.arctan2(u[idx,1]-c[1],u[idx,0]-c[0])
+        idx=idx[np.argsort(a%(2*np.pi))]
+        u[idx]=repl
+    poly=build_area(MultiLineString(u[bounds,:2].tolist()))
+    assert poly.geom_type=="Polygon" and poly.is_valid and len(poly.interiors)==9
+    tri=np.array([np.array(t.exterior.coords)[:3] for t in constrained_delaunay_triangles(poly).geoms])
+    tri=np.concatenate([tri,np.full((len(tri),3,1),-91.0)],axis=2)
+    s=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])[:,2]
+    tri[s<0]=tri[s<0,::-1]
+    assert abs(poly.area-abs(s).sum()/2)<1e-5
+    return tri
+UPSTREAM={'DOCK-FRAME':'db_frame.stl','DOCK-BAR-FRONT':'db_bar_front.stl','DOCK-BAR-REAR':'db_bar_back.stl'}
+def build(src,dst):
+    assert src.resolve()!=dst.resolve()
+    dst.mkdir(exist_ok=True,parents=True)
+    for name in UPSTREAM:
+        fn=name+'_revA_PLA.stl'
+        source=src/fn if (src/fn).exists() else src/UPSTREAM[name]
+        t=read(source)
+        u=np.unique(t.reshape(-1,3),axis=0)
+        frame=name=='DOCK-FRAME'
+        centers=[(x,y) for x in [-28,78] for y in [-73,73]] if frame else [(-10.5 if name.endswith('FRONT') else 63.75,y) for y in [-71,71]]
+        new=[]
+        remove=np.zeros(len(t),dtype=bool)
+        fix=[]
+        for c in centers:
+            rad=np.linalg.norm(t[:,:,:2]-c,axis=2)
+            if frame:
+                # Full 90-degree entrance Ø9.0 -> Ø4.5 in 2.25 mm.
+                remove|=np.all(rad<4.501,axis=1)
+                a=ring(u,c,-92.115,4.50,-91.0)
+                b=ring(u,c,-94.365,2.25,-93.25)
+                d=ring(u,c,-100.0,2.25)
+                new.extend([wall(a,b),wall(b,d)])
+                fix.append((c,a))
+            else:
+                # Preserve the Ø6.8 x 1.20 recess. Directly below it a
+                # continuous 90-degree seat Ø6.70 -> Ø3.40 in 1.65 mm.
+                remove|=np.all(rad<3.401,axis=1)&np.all(t[:,:,2]<-85.5999,axis=1)
+                a=ring(u,c,-85.6,3.40)
+                b=ring(u,c,-86.415,3.35,-85.6)
+                d=ring(u,c,-88.065,1.70,-87.25)
+                e=ring(u,c,-90.4,1.70)
+                new.extend([wall(a,b),wall(b,d),wall(d,e)])
+        if frame:
+            top=np.all(t[:,:,2]==-91,axis=1)
+            new.append(topface(t[top],fix));remove|=top
+        write([t[~remove],*new],dst/fn)
+if __name__=="__main__":
+    build(Path(sys.argv[1]),Path(sys.argv[2]))

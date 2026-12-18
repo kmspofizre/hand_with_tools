@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.npz binary
+*.stl binary
+*.STL binary
+assets/print_E/MANIFEST.csv -text
+reference/*.json -text

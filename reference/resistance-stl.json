@@ -1,0 +1,488 @@
+[
+  {
+    "time_s": 0.0,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 0.0,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 0.0,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.0,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.0,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 0.0,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.0,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.0,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 16.5,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00159,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05804,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00712,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 16.5,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05853,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00702,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 23.0,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00159,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05804,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00712,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 23.0,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05853,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00702,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 43.98,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00158,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05805,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00713,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 43.98,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05854,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00702,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 65.9,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00158,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05804,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00713,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 65.9,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00148,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05854,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00703,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 95.0,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00158,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05804,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00713,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 95.0,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00148,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05855,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00703,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 508.08,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 508.08,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 508.08,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00412,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.0,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.0,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 508.08,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.0041,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.0,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.0,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 517.0,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 517.0,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 517.0,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00138,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05799,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00746,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 517.0,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00145,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05864,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00684,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 552.4,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 552.4,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 552.4,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05778,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00714,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 552.4,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00135,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05892,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00711,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 574.48,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 574.48,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 574.48,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05779,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00714,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 574.48,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00135,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05892,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00712,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 596.56,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 596.56,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 596.56,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05779,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00714,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 596.56,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00135,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05893,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00712,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 617.5,
+    "screw": 3,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 617.5,
+    "screw": 4,
+    "volumes_mm3": {
+      "nest": 0.0,
+      "cassette": 0.0,
+      "fan": 0.0
+    }
+  },
+  {
+    "time_s": 617.5,
+    "post": 1,
+    "volumes_mm3": {
+      "nest": 0.00149,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05779,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00715,
+    "washer_vs_screw_mm3": 0.0
+  },
+  {
+    "time_s": 617.5,
+    "post": 2,
+    "volumes_mm3": {
+      "nest": 0.00135,
+      "cassette": 0.0,
+      "fan": 0.0,
+      "grille": 0.05893,
+      "nominal_M3": 0.0,
+      "core_2.38": 0.0
+    },
+    "screw_vs_grille_mm3": 0.0,
+    "washer_vs_post_mm3": 0.00713,
+    "washer_vs_screw_mm3": 0.0
+  }
+]

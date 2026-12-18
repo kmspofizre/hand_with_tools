@@ -1,0 +1,70 @@
+[
+  {
+    "stop": 1,
+    "name": "plus_finger",
+    "body": "plus",
+    "min_box_gap_mm": 4.7518,
+    "time_s": 500.22,
+    "box_touches": 0
+  },
+  {
+    "stop": 2,
+    "name": "plus_finger",
+    "body": "plus",
+    "min_box_gap_mm": 4.74837,
+    "time_s": 489.7,
+    "box_touches": 0
+  },
+  {
+    "stop": 1,
+    "name": "minus_finger",
+    "body": "minus",
+    "min_box_gap_mm": 4.75162,
+    "time_s": 500.22,
+    "box_touches": 0
+  },
+  {
+    "stop": 2,
+    "name": "minus_finger",
+    "body": "minus",
+    "min_box_gap_mm": 4.74791,
+    "time_s": 489.7,
+    "box_touches": 0
+  },
+  {
+    "stop": 1,
+    "name": "bridge0_body",
+    "body": "bridge0",
+    "min_box_gap_mm": 0.0,
+    "time_s": 118.14,
+    "box_touches": 19138,
+    "park_tilt_deg": [
+      0.4808,
+      0.4809
+    ],
+    "park_mm": [
+      60.205,
+      148.973,
+      20.73
+    ],
+    "support_max_overlap_plane_mm": 0.00011
+  },
+  {
+    "stop": 2,
+    "name": "bridge1_body",
+    "body": "bridge1",
+    "min_box_gap_mm": 0.0,
+    "time_s": 128.74,
+    "box_touches": 18080,
+    "park_tilt_deg": [
+      0.4789,
+      0.479
+    ],
+    "park_mm": [
+      69.856,
+      -168.042,
+      20.73
+    ],
+    "support_max_overlap_plane_mm": 0.0001
+  }
+]

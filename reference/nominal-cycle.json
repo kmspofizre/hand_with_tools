@@ -1,0 +1,93 @@
+{
+  "key": "nominal",
+  "passed": true,
+  "failed": [],
+  "checked": 185,
+  "geometry_requested": true,
+  "measures": {
+    "stop": null,
+    "ops_completed": 30,
+    "max_error_deg": [
+      0.0086,
+      0.138,
+      0.0746,
+      0.3955,
+      0.2308,
+      0.3359
+    ],
+    "max_torque_Nm": [
+      0.11577,
+      0.98066,
+      0.98066,
+      0.98066,
+      0.94181,
+      0.05
+    ],
+    "saturation_s": [
+      0.0,
+      0.286,
+      0.021,
+      0.078,
+      0.0,
+      0.033
+    ],
+    "over_nominal_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "min_swap_lift_mm": 34.980922595563186,
+    "peak_carried_offset_mm": 0.012296951007665783,
+    "peak_carried_angle_deg": 0.01999009420388472,
+    "last_error_mm_grille_L_R_case_bar_fan": [
+      0.15296,
+      0.0865,
+      0.08717,
+      0.1029,
+      0.19859,
+      0.01122
+    ],
+    "support_fractions": [
+      0.9237,
+      0.9483
+    ],
+    "fasteners": [
+      {
+        "screw": 1,
+        "slot_max_mm": 0.01485,
+        "thread_pitch_error_mm": 0.00187,
+        "side_error_mm": 0.21175,
+        "turns": 7.0,
+        "final_mm": 0.00089
+      },
+      {
+        "screw": 2,
+        "slot_max_mm": 0.01485,
+        "thread_pitch_error_mm": 0.00179,
+        "side_error_mm": 0.14926,
+        "turns": 7.0,
+        "final_mm": 0.00013
+      },
+      {
+        "screw": 3,
+        "slot_max_mm": 0.01777,
+        "thread_pitch_error_mm": 0.00092,
+        "side_error_mm": 0.21095,
+        "turns": 20.00027,
+        "final_mm": 0.0
+      },
+      {
+        "screw": 4,
+        "slot_max_mm": 0.01135,
+        "thread_pitch_error_mm": 0.00092,
+        "side_error_mm": 0.14985,
+        "turns": 20.00021,
+        "final_mm": 0.0
+      }
+    ],
+    "shaft_samples": 292
+  }
+}

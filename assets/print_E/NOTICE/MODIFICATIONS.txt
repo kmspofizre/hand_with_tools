@@ -1,0 +1,32 @@
+SO-101 / Roboruka E. 15 December 2026.
+Original SO-101 tool changer hardware: Copyright (c) 2026 Chase Bonfiglio / Logic Frame Co.
+Source location https://github.com/chaseab/so101-toolchanger
+Revision 350393134e7657b8f5ce370958373aeefc8d62f5
+The upstream hardware and modifications to it are distributed under CERN-OHL-W-2.0.
+For the original work and documentation see the notices in this directory. The hardware is provided without warranties.
+The project team's Roboruka revision B of 2026-12-15 supplied the input files and custom accessories.
+This release reorients meshes for printing, welds coincident vertices on part 04 and preserves the alternative A and B pairs.
+Parts 12 to 14 have accessible countersinks. The frame uses 4 holes with a 90 degree recess (diameter 9.0 to 4.5, depth 2.25).
+The two bars have a 6.8 x 1.20 counterbore and 6.70 to 3.40 x 1.65 countersink. See the included source for the three dock parts.
+The three magnet sockets on the tool necks (17, 21, 22) are enlarged by subtracting a cylinder radius 3.15 mm
+along +X from (-19, 0, -11) to (-14.80, 0, -11) in the original model frame, producing a 3.20 mm depth from X=-18.
+Accessory changes for the project: extra spacers and collar for each driver, nut access and retention passages, raised fan grille supports and foot extensions.
+These custom accessories are supplied for manufacturing the project prototype. Only files under STL are part of the print count.
+
+In revision D, the only geometry change from C was part 36, MASTER-RING-V4Q_D.
+15 December 2026. Straight radial loading slots for bonding six steel pins after printing.
+Base: original upstream master_ring_v4q.stl, with Z increased by 61 mm as in C (units mm).
+Subtract these two boxes in each of three radial frames:
+(Xmin, Ymin, Zmin) = (13.7,-3.16,3.2), (Xmax, Ymax, Zmax) = (15.64,3.16,6.01).
+(Xmin, Ymin, Zmin) = (24.0,-3.16,5.78), (Xmax, Ymax, Zmax) = (28.02,3.16,6.8).
+Local X points outwards. Rotate each box around Z at the origin by 45, 165, or 285 degrees,
+then translate by (-0.5,0,0). Mesh cleanup tolerance 0.00035 mm. Retain the three outer roofs.
+Neither the new geometry nor retention by adhesive has been tested physically.
+
+Revision E / 15 December 2026. Project team modifications for one-arm transfer.
+Part 62 replaces the one-sided tab of the project's custom fan cradle with paired side hooks, gussets and entry guides.
+New 66 is the matching transfer bar. New 68 provides the return nest and bar parking.
+New 67 is derived from the upstream FR1 flexible finger with new capture shoes. It retains the original root and ribs.
+Use 67 for this assembly, keeping 60 as a spare. Hardware source for the finger modification is in rebuild_fingers_E.py.txt.
+Part 36 remains the D ring. All other 64 retained STLs including 36 are byte-identical to their revision D counterparts.
+The mechanical and motion checks are digital only. No physical test is represented.

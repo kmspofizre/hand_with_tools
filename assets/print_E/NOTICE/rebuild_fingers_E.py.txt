@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: CERN-OHL-W-2.0
+# Roboruka E, 15 Dec 2026. Original hardware and author in MODIFICATIONS.txt
+# Run from the expanded archive root. The output is stored separately outside STL.
+from pathlib import Path
+import numpy as np, manifold3d as md, trimesh as tr
+M=md.Manifold
+TIP=115.25559997558594
+def load60():
+    stl=next(Path("STL").rglob("60_*.stl")).read_bytes()
+    t=np.frombuffer(stl,dtype=np.dtype("3f4,(3,3)f4,u2"),offset=84)["f1"].astype("float64")
+    t=t[:,:,[0,2,1]]*[1,1,-1]+[0,-9,0]
+    v,i=np.unique(t.reshape((-1,3)),axis=0,return_inverse=True)
+    m=M(md.Mesh64(np.ascontiguousarray(v,float),np.ascontiguousarray(i.reshape((-1,3)),np.uint64)))
+    return m.rotate((0,0,90)).translate((0,0,TIP))
+def box(x,X,y,Y,z,Z):return M.cube([X-x,Y-y,Z-z]).translate((x,y,z))
+def cyl(x,y,r,z,Z,N=96):return M.cylinder(Z-z,r,quality=N).translate((x,y,z))
+def sym(s):return s+s.mirror((1,0,0))
+def sy(s):return s+s.mirror((0,1,0))
+def xz(q,y,Y):
+ p=md.CrossSection(q)
+ if p.is_empty():p=md.CrossSection(q[::-1])
+ return M.extrude(p,Y-y).rotate((90,0,0)).translate((0,Y,0))
+def yz(q,x,X):return xz(q,-X,-x).rotate((0,0,90))
+def xy(q,z,Z):
+ p=md.CrossSection(q)
+ if p.is_empty():p=md.CrossSection(q[::-1])
+ return M.extrude(p,Z-z).translate((0,0,z))
+def mesh(a):
+ m=a.to_mesh64()
+ return tr.Trimesh(vertices=m.vert_properties,faces=m.tri_verts,process=False)
+def make67():
+ # Original mounting block, holes and flexible ribs, a radiused distal shoe with recessed bearing shelf.
+ a=load60()
+ # replace only first 14 mm
+ a-=box(-11,11,-4,12,-2,14.55)
+ tip=yz([(-1.45,.65),(-.8,0),(2.6,0),(4.1,.8),(5.5,3.8),(6.35,9.5),(7.55,14.55),(-1.2,14.55),(-1.45,14.1)],-9,9)
+ # opening 13.6 wide at throat, 8 high, two retaining cheeks
+ slot=yz([(-3,4.2),(2.25,4.2),(2.7,4.65),(2.7,11.75),(2.25,12.2),(-3,12.2)],-8.5,8.5)
+ slot=slot^xy([(-6.8,4),(6.8,4),(6.8,-.4),(7.85,-1.45),(7.85,-3),(-7.85,-3),(-7.85,-1.45),(-6.8,-.4)],3,13)
+ a=a+(tip-slot)
+ return a
+
+def rebuild():
+    return make67().rotate((0,0,-90)).translate((0,0,-TIP)).rotate((90,0,0)).translate((0,0,9)).simplify(.00005)
+if __name__=="__main__":
+    mesh(rebuild()).export("rebuilt_67.stl")

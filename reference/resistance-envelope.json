@@ -1,0 +1,66 @@
+[
+  {
+    "phase": "start",
+    "screw": 1,
+    "n": 5100,
+    "peak_nut_mm": 0.16153357301047955,
+    "peak_eye_mm": 0.1236570480084412,
+    "t_peak_s": 0.02
+  },
+  {
+    "phase": "start",
+    "screw": 2,
+    "n": 5100,
+    "peak_nut_mm": 0.16065808709685736,
+    "peak_eye_mm": 0.12335987424484914,
+    "t_peak_s": 0.02
+  },
+  {
+    "phase": "after",
+    "screw": 1,
+    "n": 5025,
+    "peak_nut_mm": 0.11238677504801202,
+    "peak_eye_mm": 0.19202906496612696,
+    "t_peak_s": 617.5,
+    "near_entry_t_s": 582.34,
+    "entry_mismatch_mm": 0.11840890999645341
+  },
+  {
+    "phase": "after",
+    "screw": 2,
+    "n": 5025,
+    "peak_nut_mm": 0.11602230737002191,
+    "peak_eye_mm": 0.19985700391975889,
+    "t_peak_s": 617.5,
+    "near_entry_t_s": 560.28,
+    "entry_mismatch_mm": 0.10771270761249471
+  },
+  {
+    "phase": "start",
+    "screw": 3,
+    "n": 12773,
+    "peak_fan_hole_mm": 0.0021764457270024413,
+    "t_peak_s": 0.02
+  },
+  {
+    "phase": "start",
+    "screw": 4,
+    "n": 12773,
+    "peak_fan_hole_mm": 0.004577659846740645,
+    "t_peak_s": 255.44
+  },
+  {
+    "phase": "after",
+    "screw": 3,
+    "n": 14510,
+    "peak_fan_hole_mm": 0.08205263758198647,
+    "t_peak_s": 514.44
+  },
+  {
+    "phase": "after",
+    "screw": 4,
+    "n": 14510,
+    "peak_fan_hole_mm": 0.07534135925069534,
+    "t_peak_s": 494.24
+  }
+]

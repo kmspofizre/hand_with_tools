@@ -1,0 +1,57 @@
+{
+  "schema": "SO101-E-290-v1",
+  "os": "Linux",
+  "arch": "aarch64",
+  "python": "3.12.3",
+  "layout": [
+    290,
+    140,
+    106,
+    -106,
+    -66,
+    -8,
+    125
+  ],
+  "audit_only": false,
+  "trials": {
+    "nominal": {
+      "ok": true,
+      "spring_N_mm": 5,
+      "friction": 0.12,
+      "duration_s": 617.5,
+      "operations": 30,
+      "exchanges": 14,
+      "stop": null,
+      "mujoco": "3.3.7",
+      "checks": 185,
+      "feedback_checks": 168,
+      "shoulder_at_lock_Nm": 0.553622,
+      "wrist_at_lock_Nm": 0.941809,
+      "wrist_at_limit_ms": 0.0,
+      "sha256": {
+        ".npz": "e30d0b453c0496a574adf95afd1ca2191d30696b7b3fa9c8f1fbccf9a6e09943",
+        ".json": "603cecb3577c71bb02be383d5d71291852526334abce660b8b33d1e78f8d3455"
+      }
+    },
+    "resistance": {
+      "ok": true,
+      "spring_N_mm": 6,
+      "friction": 0.15,
+      "duration_s": 617.5,
+      "operations": 30,
+      "exchanges": 14,
+      "stop": null,
+      "mujoco": "3.3.7",
+      "checks": 185,
+      "feedback_checks": 168,
+      "shoulder_at_lock_Nm": 0.553622,
+      "wrist_at_lock_Nm": 0.980665,
+      "wrist_at_limit_ms": 325.0,
+      "sha256": {
+        ".npz": "d1f3dafa3c02c0b7a021f4f6a374ed50702596b59b9dd7294c6e34440d952368",
+        ".json": "ec36d8a468dbfdcb5da9b09a23961aea3c3af87b9272568adff035070016823f"
+      }
+    }
+  },
+  "ok": true
+}

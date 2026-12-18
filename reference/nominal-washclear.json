@@ -1,0 +1,233 @@
+{
+  "run": "nominal",
+  "recording_sha256": "e30d0b453c0496a574adf95afd1ca2191d30696b7b3fa9c8f1fbccf9a6e09943",
+  "frames": 30876,
+  "start_s": 0.0,
+  "end_s": 617.5,
+  "max_spacing_s": 0.02,
+  "simulation_stop": null,
+  "simulation_ok": true,
+  "geometry_count": 124,
+  "centres_fan_body_mm": [
+    [
+      -41.25,
+      41.25,
+      29.4
+    ],
+    [
+      41.25,
+      -41.25,
+      29.4
+    ]
+  ],
+  "outer_inner_height_mm": [
+    7,
+    3.2,
+    1
+  ],
+  "cap_mm": 8.0,
+  "intrusion_threshold_mm": 1e-05,
+  "geometry_count_by_assembly": {
+    "bench_fixtures": 10,
+    "arm_and_coupler": 25,
+    "docks_and_risers": 27,
+    "drivers": 36,
+    "gripper_FR1": 10,
+    "cassette": 1,
+    "fan_body": 2,
+    "beam": 1,
+    "cover": 2,
+    "bridge0": 1,
+    "bridge1": 1,
+    "fasteners": 8
+  },
+  "min_margin_by_assembly_mm": {
+    "bench_fixtures": 8.0,
+    "arm_and_coupler": 8.0,
+    "docks_and_risers": 8.0,
+    "drivers": 8.0,
+    "gripper_FR1": 6.627071,
+    "cassette": 8.0,
+    "fan_body": 0.0,
+    "beam": 8.0,
+    "cover": 4.783821,
+    "bridge0": -0.036153,
+    "bridge1": -0.030357,
+    "fasteners": 0.676317
+  },
+  "margin_definition": "Equal axial and radial dilation to first triangle contact. Positive values are conservative lower bounds. Negative values use erosion.",
+  "other_intrusions": [],
+  "other_min_margin_mm": 0.676317,
+  "floor_clearance_mm": 32.09109,
+  "between_washers_mm": 109.672619,
+  "details": [
+    {
+      "side": 0,
+      "geom": "fan",
+      "body": "fan_body",
+      "role": "mount",
+      "min_margin_mm": 0.0,
+      "time_s": 0.0,
+      "face": 1136,
+      "tested_frames": 30876,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "fan",
+      "body": "fan_body",
+      "role": "mount",
+      "min_margin_mm": 0.0,
+      "time_s": 0.0,
+      "face": 1736,
+      "tested_frames": 30876,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "screw0",
+      "body": "bolt0",
+      "role": "other",
+      "min_margin_mm": 0.676317,
+      "time_s": 24.06,
+      "face": 109,
+      "tested_frames": 3583,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "screw1",
+      "body": "bolt1",
+      "role": "other",
+      "min_margin_mm": 0.67977,
+      "time_s": 45.98,
+      "face": 113,
+      "tested_frames": 5782,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "grille",
+      "body": "cover",
+      "role": "other",
+      "min_margin_mm": 4.783821,
+      "time_s": 514.44,
+      "face": 4865,
+      "tested_frames": 10400,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "grille",
+      "body": "cover",
+      "role": "other",
+      "min_margin_mm": 4.805326,
+      "time_s": 514.44,
+      "face": 7398,
+      "tested_frames": 10400,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "plus_finger",
+      "body": "plus",
+      "role": "other",
+      "min_margin_mm": 6.627071,
+      "time_s": 124.82,
+      "face": 581,
+      "tested_frames": 126,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "minus_finger",
+      "body": "minus",
+      "role": "other",
+      "min_margin_mm": 6.635013,
+      "time_s": 124.82,
+      "face": 431,
+      "tested_frames": 126,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "plus_finger",
+      "body": "plus",
+      "role": "other",
+      "min_margin_mm": 6.649887,
+      "time_s": 114.22,
+      "face": 431,
+      "tested_frames": 126,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "minus_finger",
+      "body": "minus",
+      "role": "other",
+      "min_margin_mm": 6.651339,
+      "time_s": 114.18,
+      "face": 565,
+      "tested_frames": 303,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "head0",
+      "body": "bolt0",
+      "role": "other",
+      "min_margin_mm": 6.676273,
+      "time_s": 24.06,
+      "face": 109,
+      "tested_frames": 3573,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "head1",
+      "body": "bolt1",
+      "role": "other",
+      "min_margin_mm": 6.679727,
+      "time_s": 45.98,
+      "face": 105,
+      "tested_frames": 5772,
+      "intrusion_frames": 0,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 0,
+      "geom": "bridge0_body",
+      "body": "bridge0",
+      "role": "support",
+      "min_margin_mm": -0.036153,
+      "time_s": 514.44,
+      "face": 278,
+      "tested_frames": 11489,
+      "intrusion_frames": 10375,
+      "fully_enclosed_frames": 0
+    },
+    {
+      "side": 1,
+      "geom": "bridge1_body",
+      "body": "bridge1",
+      "role": "support",
+      "min_margin_mm": -0.030357,
+      "time_s": 514.44,
+      "face": 278,
+      "tested_frames": 12547,
+      "intrusion_frames": 10376,
+      "fully_enclosed_frames": 0
+    }
+  ]
+}

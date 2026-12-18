@@ -1,0 +1,31 @@
+name: hand-with-tools
+services:
+  workspace:
+    build: .
+    image: hand-with-tools:jazzy
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /workspace
+    environment:
+      HOME: /tmp/hand
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-69}"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      TC_FAKE_BUS: "1"
+    volumes:
+      - .:/workspace:ro
+    ports:
+      - "127.0.0.1:${HAND_PORT:-6090}:8080"
+    tmpfs: ["/tmp:rw,nosuid,nodev,exec,size=512m,mode=1777"]
+    shm_size: 256m
+    mem_limit: 4g
+    cpus: 4
+    pids_limit: 384
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=4).read()"]
+      interval: 8s
+      timeout: 6s
+      start_period: 30s
+      retries: 5

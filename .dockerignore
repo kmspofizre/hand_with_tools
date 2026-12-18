@@ -1,0 +1,12 @@
+.git
+__pycache__
+**/__pycache__
+.DS_Store
+*.log
+out/
+.venv/
+*.zip
+.env
+.env.*
+repeat-*/
+.physics-*/

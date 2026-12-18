@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.log
+out/
+.env
+*.zip
+.env.*
+repeat-*/
+.physics-*/

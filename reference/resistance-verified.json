@@ -1,0 +1,164 @@
+{
+  "meshes": 68,
+  "count": 108,
+  "samples": 30876,
+  "duration_s": 617.5,
+  "steps": 698575,
+  "stop": null,
+  "arm_assistance_Nm": 0.0,
+  "ops_completed": 30,
+  "expected": 30,
+  "fasteners": [
+    {
+      "screw": 1,
+      "size": "M3x6 PH1",
+      "parked_s": 42.4,
+      "worst_storage_error_mm": 0.01485,
+      "held_for_at_least_s": 530.48,
+      "recaptured_s": 578.16,
+      "assembled_s": 596.541,
+      "final_error_mm": 0.00089,
+      "final_turns": 0.0018,
+      "roof_force_peak_one_side_N": 0.06048,
+      "thread": true,
+      "slip": false,
+      "ok": true
+    },
+    {
+      "screw": 2,
+      "size": "M3x6 PH1",
+      "parked_s": 64.32,
+      "worst_storage_error_mm": 0.01485,
+      "held_for_at_least_s": 486.5,
+      "recaptured_s": 556.08,
+      "assembled_s": 574.471,
+      "final_error_mm": 0.00013,
+      "final_turns": 0.0003,
+      "roof_force_peak_one_side_N": 0.05756,
+      "thread": true,
+      "slip": false,
+      "ok": true
+    },
+    {
+      "screw": 3,
+      "size": "M3x40 HEX 2.5",
+      "parked_s": 209.58,
+      "worst_storage_error_mm": 0.00469,
+      "held_for_at_least_s": 195.98,
+      "recaptured_s": 410.84,
+      "assembled_s": 450.884,
+      "final_error_mm": 0.0,
+      "final_turns": -0.0,
+      "roof_force_peak_one_side_N": 0.21368,
+      "thread": true,
+      "slip": false,
+      "ok": true
+    },
+    {
+      "screw": 4,
+      "size": "M3x40 HEX 2.5",
+      "parked_s": 253.86,
+      "worst_storage_error_mm": 0.01135,
+      "held_for_at_least_s": 107.24,
+      "recaptured_s": 366.4,
+      "assembled_s": 407.144,
+      "final_error_mm": 0.0,
+      "final_turns": -0.0,
+      "roof_force_peak_one_side_N": 0.16951,
+      "thread": true,
+      "slip": false,
+      "ok": true
+    }
+  ],
+  "fastener_passes": 4,
+  "exchanges_passed": 14,
+  "arm_ok": true,
+  "transfer": {
+    "ok": true,
+    "checks": {
+      "both_crossings": true,
+      "released_B": true,
+      "returned_A": true,
+      "level": true
+    },
+    "supported_fractions": [
+      0.9237,
+      0.9483
+    ],
+    "lift_mm": 30.04363411146138,
+    "max_tilt_deg": 0.40121665256473205,
+    "errors_B_mm": [
+      [
+        0.148,
+        0.0067,
+        0.0016
+      ],
+      [
+        0.0037,
+        0.0454,
+        0.0011
+      ],
+      [
+        0.037,
+        0.1193,
+        0.0029
+      ]
+    ],
+    "errors_A_mm": [
+      [
+        0.1928,
+        0.0476,
+        0.0005
+      ],
+      [
+        0.0893,
+        0.0491,
+        0.0028
+      ],
+      [
+        0.004,
+        0.0077,
+        0.005
+      ]
+    ]
+  },
+  "saturated_s": [
+    0.0,
+    0.286,
+    0.021,
+    0.078,
+    0.325,
+    0.033
+  ],
+  "max_torque_Nm": [
+    0.11577,
+    0.98066,
+    0.98066,
+    0.98066,
+    0.98066,
+    0.05
+  ],
+  "fixed_axis_script_pass": true,
+  "table_screws_recovered": 4,
+  "independent_alignment_check": "no_interference_found",
+  "final_PH1_axis_deviation_mm": [
+    0.1124,
+    0.116
+  ],
+  "final_PH1_intersection_support_mm3": [
+    0.0,
+    0.0
+  ],
+  "washers_clear": true,
+  "screw_overlap_mm3": 0.0,
+  "worst_thread_error_mm": 0.16153357301047955,
+  "worst_eye_error_mm": 0.19985700391975889,
+  "worst_fan_error_mm": 0.08205263758198647,
+  "peak_roll_Nm_separate": 1.330069168394174,
+  "simulation_pass_including_geo": true,
+  "shaft_samples": 292,
+  "peak_shaft_overlap_mm3": 0.0,
+  "shaft_ok": true,
+  "hardware_verified": false,
+  "note": "Встроенный тест резьбы использует фиксированные координаты. Отдельно проверены оси гаек и пересечения в исходных STL. Захват винта с доски и попадание в гайку проверяются раздельно."
+}
