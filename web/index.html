@@ -11,7 +11,7 @@
 <body>
   <header>
     <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 31h18M8 31v-5l8-5-7-10m4-4 12 3 3 6m-5 5 1-4 5-2 4 2M16 21l1 5v5M9 10l10 4 3 4"/><circle cx="9" cy="7" r="4"/><circle cx="16" cy="22" r="3"/></svg>
-    <h1>SO-101</h1><span class="revision">REV E</span><span class="project">Смена насадок</span>
+    <h1>SO-101</h1><span class="revision">REV E</span><span class="project" id="project">Смена насадок</span>
     <div class="status">
       <span id="link" role="status">Подключение</span>
       <span id="ros">ROS 2</span>
@@ -24,8 +24,8 @@
           <button data-view="overview" aria-pressed="true">Общий вид</button>
           <button data-view="work">Стенд</button>
           <button data-view="detail" title="Следить за кончиком инструмента">Инструмент</button>
-          <button data-view="docks">Доки</button>
-          <button data-view="inventory">Комплект<span> · 108</span></button>
+          <button data-view="docks" id="docks">Доки</button>
+          <button data-view="inventory">Комплект E<span> · 108</span></button>
         </nav>
         <button id="full" title="На весь экран" aria-label="На весь экран">
           <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
@@ -35,6 +35,13 @@
         <select id="trial" aria-label="Режим проверки"></select>
         <span id="verdict" role="status"></span>
         <button id="inspect" title="Показать перенос или последнюю операцию">К результату</button>
+      </div>
+      <div id="handover" hidden>
+        <div role="status">
+          <strong>Пауза · замените насадку в доке</strong>
+          <p>Снимите FR1. Замените обе опорные колонки №37 и №38 на №15 и №16. Установите PH1.</p>
+        </div>
+        <button id="confirmSwap">Подтвердить замену</button>
       </div>
       <div id="viewport" aria-busy="true">
         <img id="frame" alt="Вид камеры MuJoCo" draggable="false" hidden>
@@ -81,10 +88,16 @@
         <h2>Момент на плече</h2>
         <div>Расчёт <strong id="moment">—</strong></div>
         <div>Номинал <strong>0,98 Н·м</strong></div>
-        <h2 class="contactHead">Отдельный тест <span>ход 3 мм</span></h2>
-        <div>С захватом <strong id="lift">—</strong></div>
-        <div>Без захвата <strong id="open">—</strong></div>
-        <p>Проверка зацепа поперечины</p>
+        <section id="contactTest">
+          <h2 class="contactHead">Отдельный тест <span>ход 3 мм</span></h2>
+          <div>С захватом <strong id="lift">—</strong></div>
+          <div>Без захвата <strong id="open">—</strong></div>
+          <p>Проверка зацепа поперечины</p>
+        </section>
+        <section id="demoGuide" hidden>
+          <h2 class="contactHead">Один док <span id="phase"></span></h2>
+          <p id="demoText"></p>
+        </section>
       </section>
     </aside>
   </main>

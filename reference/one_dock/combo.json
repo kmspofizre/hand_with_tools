@@ -1,0 +1,822 @@
+{
+  "ok": true,
+  "stop": null,
+  "completed": [
+    [
+      "pick",
+      "FR1"
+    ],
+    [
+      "install",
+      4
+    ],
+    [
+      "drop",
+      "FR1"
+    ],
+    [
+      "pick",
+      "PH1"
+    ],
+    [
+      "install",
+      1
+    ],
+    [
+      "install",
+      0
+    ],
+    [
+      "drop",
+      "PH1"
+    ]
+  ],
+  "elapsed_s": 141.85,
+  "screws": [
+    {
+      "index": 0,
+      "contact": true,
+      "left_nut": true,
+      "visited_park": true,
+      "threaded": true,
+      "turns": 0.0018,
+      "park_error_mm": 289.7546,
+      "installed_error_mm": 0.0009,
+      "slip": false,
+      "peak_drive_Nm": 0.0128,
+      "peak_press_N": 0.25348,
+      "keeper_reaction_N": 0.04055
+    },
+    {
+      "index": 1,
+      "contact": true,
+      "left_nut": true,
+      "visited_park": true,
+      "threaded": true,
+      "turns": 0.0003,
+      "park_error_mm": 213.0733,
+      "installed_error_mm": 0.0001,
+      "slip": false,
+      "peak_drive_Nm": 0.0128,
+      "peak_press_N": 0.25796,
+      "keeper_reaction_N": 0.04085
+    },
+    {
+      "index": 2,
+      "contact": false,
+      "left_nut": false,
+      "visited_park": false,
+      "threaded": true,
+      "turns": -0.0,
+      "park_error_mm": 291.8024,
+      "installed_error_mm": 0.0,
+      "slip": false,
+      "peak_drive_Nm": 0.0,
+      "peak_press_N": 0.0,
+      "keeper_reaction_N": 0.0
+    },
+    {
+      "index": 3,
+      "contact": false,
+      "left_nut": false,
+      "visited_park": false,
+      "threaded": true,
+      "turns": -0.0,
+      "park_error_mm": 216.0234,
+      "installed_error_mm": 0.0,
+      "slip": false,
+      "peak_drive_Nm": 0.0,
+      "peak_press_N": 0.0,
+      "keeper_reaction_N": 0.0
+    }
+  ],
+  "positions_m": {
+    "jl92": [
+      0.1209538,
+      0.0701124,
+      0.0487611
+    ],
+    "post_left": [
+      0.0620327,
+      0.1112601,
+      0.0340252
+    ],
+    "post_right": [
+      0.1799446,
+      0.0287239,
+      0.034027
+    ],
+    "cassette": [
+      0.1210002,
+      0.0699998,
+      0.0130972
+    ],
+    "bar": [
+      0.121,
+      -0.095,
+      0.0159995
+    ],
+    "fan": [
+      0.1210004,
+      0.0699995,
+      0.016995
+    ]
+  },
+  "plant": {
+    "duration_s": 141.85,
+    "steps": 165418,
+    "servo_ticks": 141858,
+    "contact_dt": 0.0002,
+    "dt": 0.001,
+    "mujoco": "3.3.7",
+    "tool_order": [
+      "PH1",
+      "FR1",
+      "HEX"
+    ],
+    "phase_bias_deg": 0.0,
+    "dock_error_mm": 0.0,
+    "assist_Nm": 0.0,
+    "rated_only": true,
+    "min_margin_deg": 3.996,
+    "max_torque_Nm": [
+      0.11511,
+      0.98066,
+      0.95954,
+      0.98066,
+      0.93609,
+      0.05
+    ],
+    "seconds_over_nominal": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "saturation_s": [
+      0.0,
+      0.08,
+      0.0,
+      0.02,
+      0.0,
+      0.011
+    ],
+    "max_rpm": [
+      25.2373,
+      14.7556,
+      10.2093,
+      15.9989,
+      18.6886,
+      36.1234
+    ],
+    "max_error_deg": [
+      0.0073,
+      0.0928,
+      0.0359,
+      0.2558,
+      0.2294,
+      0.3368
+    ],
+    "exchanges": [
+      [
+        "pick",
+        "FR1",
+        10.416
+      ],
+      [
+        "drop",
+        "FR1",
+        42.611
+      ],
+      [
+        "pick",
+        "PH1",
+        64.401
+      ],
+      [
+        "drop",
+        "PH1",
+        131.786
+      ]
+    ],
+    "errors": []
+  },
+  "release_height_mm": 0.08,
+  "settle_s": 0.06,
+  "return_trim_mm": [
+    0.16,
+    -0.19
+  ],
+  "coupled": {
+    "rate_N_mm": 5.0,
+    "preload_mm": 1.9499999999999993,
+    "mu": 0.12,
+    "substeps": 5,
+    "feedback": true,
+    "mode": "pd",
+    "reg": 0.025,
+    "pull_g": 1.0,
+    "events": [
+      {
+        "action": "pick",
+        "tool": "FR1",
+        "begin": 9.9054,
+        "end": 10.4158,
+        "dt": 0.0002,
+        "angle_start_deg": 25.997714080880083,
+        "angle_end_deg": 0.01890280005906008,
+        "avgstep_peak_Nm": 0.6819454770714439,
+        "micro_peak_Nm": 0.6819454770714439,
+        "max_stroke_mm": 0.8845389397402941,
+        "end_z_mm": 0.2963818294954423,
+        "peak_phase_deg": 0.17261713145008173,
+        "peak_offset_mm": 0.002395502156993762,
+        "peak_q5_Nm": 0.5457050883187264,
+        "peak_shoulder_Nm": 0.535363104675434,
+        "peak_q5_error_deg": 0.1492471021236636,
+        "peak_other_joints_external_Nm": 1.8535091889218279e-06,
+        "over_rated_s": 0.0,
+        "work_J": -0.0849522224953768,
+        "max_shoulder_error_deg": 6.221156220754067e-05,
+        "crossed": true
+      },
+      {
+        "action": "drop",
+        "tool": "FR1",
+        "begin": 41.597,
+        "end": 42.2374,
+        "dt": 0.0002,
+        "angle_start_deg": 2.7684526666962806e-05,
+        "angle_end_deg": 25.99367205796353,
+        "avgstep_peak_Nm": 0.9878638904617023,
+        "micro_peak_Nm": 0.9878638904617023,
+        "max_stroke_mm": 0.8843912935746989,
+        "end_z_mm": -0.8402514253709248,
+        "peak_phase_deg": 0.2529926330823571,
+        "peak_offset_mm": 0.0047636965837097285,
+        "peak_q5_Nm": 0.9359728584550958,
+        "peak_shoulder_Nm": 0.5536223019808345,
+        "peak_q5_error_deg": 0.22939923255798336,
+        "peak_other_joints_external_Nm": 4.24558141590859e-05,
+        "over_rated_s": 0.0,
+        "work_J": -0.06205541087457665,
+        "max_shoulder_error_deg": 0.0012975200398450079,
+        "crossed": true
+      },
+      {
+        "action": "pick",
+        "tool": "PH1",
+        "begin": 63.8904,
+        "end": 64.4008,
+        "dt": 0.0002,
+        "angle_start_deg": 25.997798435611088,
+        "angle_end_deg": 0.012177663388895373,
+        "avgstep_peak_Nm": 0.7015768083122219,
+        "micro_peak_Nm": 0.7015768083122219,
+        "max_stroke_mm": 0.884141729396772,
+        "end_z_mm": 0.30024334119687934,
+        "peak_phase_deg": 0.1752423541296224,
+        "peak_offset_mm": 0.0024431256012748654,
+        "peak_q5_Nm": 0.545903722740084,
+        "peak_shoulder_Nm": 0.5353162024648656,
+        "peak_q5_error_deg": 0.14871683377173364,
+        "peak_other_joints_external_Nm": 1.8943338839650975e-06,
+        "over_rated_s": 0.0,
+        "work_J": -0.08468033308328177,
+        "max_shoulder_error_deg": 6.301470790841436e-05,
+        "crossed": true
+      },
+      {
+        "action": "drop",
+        "tool": "PH1",
+        "begin": 130.77100000000002,
+        "end": 131.41240000000002,
+        "dt": 0.0002,
+        "angle_start_deg": 4.86161925760568e-06,
+        "angle_end_deg": 25.993946413482117,
+        "avgstep_peak_Nm": 1.0165641127226275,
+        "micro_peak_Nm": 1.0165641127226275,
+        "max_stroke_mm": 0.8841665918578583,
+        "end_z_mm": -0.8405697258497963,
+        "peak_phase_deg": 0.25425128757160564,
+        "peak_offset_mm": 0.0022660026098219144,
+        "peak_q5_Nm": 0.936093968003272,
+        "peak_shoulder_Nm": 0.5353009010978165,
+        "peak_q5_error_deg": 0.22778739559950745,
+        "peak_other_joints_external_Nm": 2.366081918887522e-06,
+        "over_rated_s": 0.0,
+        "work_J": -0.061388973596637565,
+        "max_shoulder_error_deg": 4.545819573250712e-05,
+        "crossed": true
+      }
+    ]
+  },
+  "extra_mass_kg": 0.00047793991516857605,
+  "rings_mm": [
+    7,
+    3.2,
+    1.0
+  ],
+  "park": [
+    [
+      96.0,
+      -178.0,
+      57.4
+    ],
+    [
+      111.0,
+      -178.0,
+      57.4
+    ],
+    [
+      126.0,
+      -178.0,
+      58.0
+    ],
+    [
+      141.0,
+      -178.0,
+      58.0
+    ]
+  ],
+  "nominal": [
+    4.5,
+    2.8867513459481287,
+    4.9,
+    0.76
+  ],
+  "contacts": {
+    "board_back bolt0cap": 120295,
+    "board_slot0-1 bolt0cap": 2394,
+    "board_slot01 bolt0cap": 2394,
+    "board_back bolt1cap": 98224,
+    "board_slot1-1 bolt1cap": 1953,
+    "board_slot11 bolt1cap": 1953,
+    "pad_1_3 post_right": 6373,
+    "pad_1_4 post_right": 25418,
+    "pad_1_5 post_right": 6373,
+    "pad_0_0 post_left": 25455,
+    "pad_0_1 post_left": 6376,
+    "pad_0_7 post_left": 6371,
+    "board_lip1-1 bolt1cap": 14,
+    "board_lip11 bolt1cap": 14,
+    "board_lip0-1 bolt0cap": 14,
+    "board_lip01 bolt0cap": 14
+  },
+  "forces": {
+    "board_back bolt0cap": 0.001798403366168454,
+    "board_slot0-1 bolt0cap": 0.0017978858405683193,
+    "board_slot01 bolt0cap": 0.001797885840568319,
+    "board_back bolt1cap": 0.0017984033661684543,
+    "board_slot1-1 bolt1cap": 0.001797885840568319,
+    "board_slot11 bolt1cap": 0.0017978858405683187,
+    "pad_1_3 post_right": 0.05046841927947939,
+    "pad_1_4 post_right": 0.06036235836232253,
+    "pad_1_5 post_right": 0.05016452226984277,
+    "pad_0_0 post_left": 0.10080070854732197,
+    "pad_0_1 post_left": 0.09357635697687794,
+    "pad_0_7 post_left": 0.047780746570594515,
+    "board_lip1-1 bolt1cap": 0.03508466135861053,
+    "board_lip11 bolt1cap": 0.040846315274237995,
+    "board_lip0-1 bolt0cap": 0.03595136646270905,
+    "board_lip01 bolt0cap": 0.040545689565325775
+  },
+  "results": [
+    [
+      "install",
+      1,
+      98.82300000000001,
+      {
+        "index": 1,
+        "contact": true,
+        "left_nut": true,
+        "visited_park": true,
+        "threaded": true,
+        "turns": 0.0032,
+        "park_error_mm": 213.0732,
+        "installed_error_mm": 0.0016,
+        "slip": false,
+        "peak_drive_Nm": 0.0128,
+        "peak_press_N": 0.25796,
+        "keeper_reaction_N": 0.04085
+      }
+    ],
+    [
+      "install",
+      0,
+      120.893,
+      {
+        "index": 0,
+        "contact": true,
+        "left_nut": true,
+        "visited_park": true,
+        "threaded": true,
+        "turns": 0.0032,
+        "park_error_mm": 289.7545,
+        "installed_error_mm": 0.0016,
+        "slip": false,
+        "peak_drive_Nm": 0.0128,
+        "peak_press_N": 0.25348,
+        "keeper_reaction_N": 0.04055
+      }
+    ]
+  ],
+  "drift": {
+    "0": 0.00010285880494304707,
+    "1": 0.00010285880494304707
+  },
+  "ops": [
+    [
+      "pick",
+      "FR1",
+      5.25,
+      17.167
+    ],
+    [
+      "install",
+      4,
+      22.767,
+      31.717
+    ],
+    [
+      "drop",
+      "FR1",
+      38.667,
+      47.082
+    ],
+    [
+      "pick",
+      "PH1",
+      59.932,
+      71.152
+    ],
+    [
+      "install",
+      1,
+      76.752,
+      98.822
+    ],
+    [
+      "install",
+      0,
+      98.822,
+      120.892
+    ],
+    [
+      "drop",
+      "PH1",
+      127.842,
+      136.257
+    ]
+  ],
+  "stages": [
+    {
+      "name": "Взять FR1",
+      "start": 0.0
+    },
+    {
+      "name": "Уложить решётку",
+      "start": 22.767
+    },
+    {
+      "name": "Вернуть FR1 в док",
+      "start": 31.717
+    },
+    {
+      "name": "Сменить инструмент и опоры дока",
+      "start": 52.682
+    },
+    {
+      "name": "Взять PH1",
+      "start": 54.682
+    },
+    {
+      "name": "Вкрутить винт 2",
+      "start": 76.752
+    },
+    {
+      "name": "Вкрутить винт 1",
+      "start": 98.822
+    },
+    {
+      "name": "Вернуть PH1 в док",
+      "start": 120.892
+    }
+  ],
+  "demo": "combo",
+  "handover_s": 53.682,
+  "manual_swap": true,
+  "lock": true,
+  "all_checks": {
+    "ok": true,
+    "exchanges": [
+      {
+        "tool": "FR1",
+        "action": "pick",
+        "ok": true,
+        "failures": [],
+        "metrics": {
+          "entry_error_deg": 9.368174360702142e-07,
+          "phase_error_deg": 0.8281551690916444,
+          "fixed_slot_margin_mm": 0.12067255211377904,
+          "lock_error_deg": 0.0,
+          "side_mm": 0.002141686529590952,
+          "radial_mm": 0.015032794635717068,
+          "axial_mm": 0.006356501266694109,
+          "blade_min_depth_mm": 3.849243474319252,
+          "blade_seat_depth_mm": 3.851510727794792,
+          "lock_time_s": 5.8100000000000005,
+          "release_gap_mm": 19.00055051984244,
+          "lift_mm": 54.17586498849789,
+          "probe_turn_deg": [
+            2.8999198726628967,
+            2.899886711998103
+          ],
+          "peak_blade_nm": 0.012433190569093578,
+          "peak_roll_nm": 0.7227456113996129,
+          "max_stroke_mm": 0.8845581557430275,
+          "spring_n": 14.172790778715134,
+          "seat_rise_mm": 0.2996881394076625,
+          "free_roll_deg": 0.0009635813331099944,
+          "free_rise_mm": 0.29968826492906864,
+          "roll_margin_nm": 1.7779501386003869,
+          "blade_margin_nm": 0.2375668094309064
+        },
+        "limits": {
+          "roll_nm": 2.5006957499999998,
+          "drive_nm": 0.25,
+          "slot_deg": 2.095091727632956,
+          "bore_mm": 0.8,
+          "dock_side_mm": 0.4,
+          "lock_deg": 2.5,
+          "spring_travel_mm": 3.0
+        },
+        "assumptions": [
+          "Local tests only. Pickup inferred from trace, no 6D free-tool transfer.",
+          "Axial seating screen +/-0.6 mm. Lift screen 30 mm. Both are assumptions.",
+          "E05/E09 separate STL working faces. Centred rotor, free yaw, 0.01 Nm drag, +/-5 deg probe.",
+          "E36 symmetric ramps unwrapped at R20 mm, three D3 pins and three preloaded plungers.",
+          "Assumed 5 N/mm each, 1.95 mm preload and friction 0.12. Not measured.",
+          "124.959 g tool. Axial 1g pull, plus reverse 0.25 Nm for 0.2 s on pick.",
+          "No tilt, glue, bearing play, magnets, dock release force, servo thermal or wiring model.",
+          "85% of stall is a short twist limit only. Upstream transients and stop impact may exceed this estimate."
+        ],
+        "housing_seat_error_and_lift_mm": [
+          0.0002,
+          54.1757
+        ]
+      },
+      {
+        "tool": "FR1",
+        "action": "drop",
+        "ok": true,
+        "failures": [],
+        "metrics": {
+          "entry_error_deg": 3.499466894832672,
+          "phase_error_deg": 0.22826404648978382,
+          "fixed_slot_margin_mm": 0.1780045699208866,
+          "lock_error_deg": 0.0,
+          "side_mm": 0.0021646483679228887,
+          "radial_mm": 0.010574547898374741,
+          "axial_mm": 0.004090742767347636,
+          "blade_min_depth_mm": 3.8515092328185982,
+          "blade_seat_depth_mm": 3.851510727795628,
+          "lock_time_s": 2.5799999999999983,
+          "release_gap_mm": 18.998458246567843,
+          "lift_mm": 34.97501436191902,
+          "probe_turn_deg": [
+            2.899857309058561,
+            2.8999038949475344
+          ],
+          "peak_blade_nm": 0.012439060739726051,
+          "peak_roll_nm": 0.7712572134100029,
+          "max_stroke_mm": 0.8844121954646854,
+          "spring_n": 14.172060977323424,
+          "seat_rise_mm": -0.16608262818629785,
+          "free_roll_deg": 19.264010365646143,
+          "free_rise_mm": -0.16608262818629785,
+          "roll_margin_nm": 1.729438536589997,
+          "blade_margin_nm": 0.23756093926027394
+        },
+        "limits": {
+          "roll_nm": 2.5006957499999998,
+          "drive_nm": 0.25,
+          "slot_deg": 2.095091727632956,
+          "bore_mm": 0.8,
+          "dock_side_mm": 0.4,
+          "lock_deg": 2.5,
+          "spring_travel_mm": 3.0
+        },
+        "assumptions": [
+          "Local tests only. Pickup inferred from trace, no 6D free-tool transfer.",
+          "Axial seating screen +/-0.6 mm. Lift screen 30 mm. Both are assumptions.",
+          "E05/E09 separate STL working faces. Centred rotor, free yaw, 0.01 Nm drag, +/-5 deg probe.",
+          "E36 symmetric ramps unwrapped at R20 mm, three D3 pins and three preloaded plungers.",
+          "Assumed 5 N/mm each, 1.95 mm preload and friction 0.12. Not measured.",
+          "124.959 g tool. Axial 1g pull, plus reverse 0.25 Nm for 0.2 s on pick.",
+          "No tilt, glue, bearing play, magnets, dock release force, servo thermal or wiring model.",
+          "85% of stall is a short twist limit only. Upstream transients and stop impact may exceed this estimate."
+        ],
+        "housing_seat_error_and_lift_mm": [
+          0.0002,
+          34.9748
+        ]
+      },
+      {
+        "tool": "PH1",
+        "action": "pick",
+        "ok": true,
+        "failures": [],
+        "metrics": {
+          "entry_error_deg": 9.469633752701156e-07,
+          "phase_error_deg": 0.1460069360533538,
+          "fixed_slot_margin_mm": 0.18597360925634168,
+          "lock_error_deg": 3.975693351829396e-16,
+          "side_mm": 0.0024530126440999687,
+          "radial_mm": 0.005939836454749492,
+          "axial_mm": 0.0016249779443835673,
+          "blade_min_depth_mm": 3.8545090670746696,
+          "blade_seat_depth_mm": 3.8555999755852413,
+          "lock_time_s": 5.1000000000000085,
+          "release_gap_mm": 18.999662637668322,
+          "lift_mm": 54.185667237651046,
+          "probe_turn_deg": [
+            2.899843306533081,
+            2.8998141136003666
+          ],
+          "peak_blade_nm": 0.012439060739726051,
+          "peak_roll_nm": 0.7729159433092253,
+          "max_stroke_mm": 0.88432290440764,
+          "spring_n": 14.171614522038196,
+          "seat_rise_mm": 0.2997175075707969,
+          "free_roll_deg": 0.0008696387088796063,
+          "free_rise_mm": 0.2997175997657807,
+          "roll_margin_nm": 1.7277798066907746,
+          "blade_margin_nm": 0.23756093926027394
+        },
+        "limits": {
+          "roll_nm": 2.5006957499999998,
+          "drive_nm": 0.25,
+          "slot_deg": 2.095091727632956,
+          "bore_mm": 0.8,
+          "dock_side_mm": 0.4,
+          "lock_deg": 2.5,
+          "spring_travel_mm": 3.0
+        },
+        "assumptions": [
+          "Local tests only. Pickup inferred from trace, no 6D free-tool transfer.",
+          "Axial seating screen +/-0.6 mm. Lift screen 30 mm. Both are assumptions.",
+          "E05/E09 separate STL working faces. Centred rotor, free yaw, 0.01 Nm drag, +/-5 deg probe.",
+          "E36 symmetric ramps unwrapped at R20 mm, three D3 pins and three preloaded plungers.",
+          "Assumed 5 N/mm each, 1.95 mm preload and friction 0.12. Not measured.",
+          "138.487 g tool. Axial 1g pull, plus reverse 0.25 Nm for 0.2 s on pick.",
+          "No tilt, glue, bearing play, magnets, dock release force, servo thermal or wiring model.",
+          "85% of stall is a short twist limit only. Upstream transients and stop impact may exceed this estimate."
+        ],
+        "housing_seat_error_and_lift_mm": [
+          0.0001,
+          54.1856
+        ]
+      },
+      {
+        "tool": "PH1",
+        "action": "drop",
+        "ok": true,
+        "failures": [],
+        "metrics": {
+          "entry_error_deg": 3.4872664783758935,
+          "phase_error_deg": 0.2204109854411911,
+          "fixed_slot_margin_mm": 0.17858743486430506,
+          "lock_error_deg": 0.0,
+          "side_mm": 0.0021321681541844515,
+          "radial_mm": 0.002148761086095858,
+          "axial_mm": 0.00013364885863330995,
+          "blade_min_depth_mm": 3.855488273288729,
+          "blade_seat_depth_mm": 3.8555999755838672,
+          "lock_time_s": 2.6299999999999812,
+          "release_gap_mm": 18.998451760949962,
+          "lift_mm": 34.98853991412017,
+          "probe_turn_deg": [
+            2.899865802366762,
+            2.8998888044791586
+          ],
+          "peak_blade_nm": 0.012302179493032129,
+          "peak_roll_nm": 0.794944911534957,
+          "max_stroke_mm": 0.8841951633917245,
+          "spring_n": 14.17097581695862,
+          "seat_rise_mm": -0.19430573683522345,
+          "free_roll_deg": 19.546238021143374,
+          "free_rise_mm": -0.19430573683522345,
+          "roll_margin_nm": 1.7057508384650428,
+          "blade_margin_nm": 0.23769782050696786
+        },
+        "limits": {
+          "roll_nm": 2.5006957499999998,
+          "drive_nm": 0.25,
+          "slot_deg": 2.095091727632956,
+          "bore_mm": 0.8,
+          "dock_side_mm": 0.4,
+          "lock_deg": 2.5,
+          "spring_travel_mm": 3.0
+        },
+        "assumptions": [
+          "Local tests only. Pickup inferred from trace, no 6D free-tool transfer.",
+          "Axial seating screen +/-0.6 mm. Lift screen 30 mm. Both are assumptions.",
+          "E05/E09 separate STL working faces. Centred rotor, free yaw, 0.01 Nm drag, +/-5 deg probe.",
+          "E36 symmetric ramps unwrapped at R20 mm, three D3 pins and three preloaded plungers.",
+          "Assumed 5 N/mm each, 1.95 mm preload and friction 0.12. Not measured.",
+          "138.487 g tool. Axial 1g pull, plus reverse 0.25 Nm for 0.2 s on pick.",
+          "No tilt, glue, bearing play, magnets, dock release force, servo thermal or wiring model.",
+          "85% of stall is a short twist limit only. Upstream transients and stop impact may exceed this estimate."
+        ],
+        "housing_seat_error_and_lift_mm": [
+          0.0001,
+          34.9884
+        ]
+      }
+    ],
+    "plant": {
+      "duration_s": 141.85,
+      "steps": 165418,
+      "servo_ticks": 141858,
+      "contact_dt": 0.0002,
+      "dt": 0.001,
+      "mujoco": "3.3.7",
+      "tool_order": [
+        "PH1",
+        "FR1",
+        "HEX"
+      ],
+      "phase_bias_deg": 0.0,
+      "dock_error_mm": 0.0,
+      "assist_Nm": 0.0,
+      "rated_only": true,
+      "min_margin_deg": 3.996,
+      "max_torque_Nm": [
+        0.11511,
+        0.98066,
+        0.95954,
+        0.98066,
+        0.93609,
+        0.05
+      ],
+      "seconds_over_nominal": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "saturation_s": [
+        0.0,
+        0.08,
+        0.0,
+        0.02,
+        0.0,
+        0.011
+      ],
+      "max_rpm": [
+        25.2373,
+        14.7556,
+        10.2093,
+        15.9989,
+        18.6886,
+        36.1234
+      ],
+      "max_error_deg": [
+        0.0073,
+        0.0928,
+        0.0359,
+        0.2558,
+        0.2294,
+        0.3368
+      ],
+      "exchanges": [
+        [
+          "pick",
+          "FR1",
+          10.416
+        ],
+        [
+          "drop",
+          "FR1",
+          42.611
+        ],
+        [
+          "pick",
+          "PH1",
+          64.401
+        ],
+        [
+          "drop",
+          "PH1",
+          131.786
+        ]
+      ],
+      "errors": []
+    }
+  }
+}

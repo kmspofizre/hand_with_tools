@@ -57,6 +57,8 @@ def simulate(plan=None,opts=Options(),*,reaction,rig,until=None,begin=0.):
         sub=reaction.sync if catch.seated is not None else 1
         m.opt.timestep=dt/sub
         ticks+=sub
+        if hasattr(rig, 'station'):
+            rig.station.before_step(t,d,catch)
         mj.mj_step1(m,d)
         while seg and t>=seg[3]-1.e-6:
             op,key,_,_=seg

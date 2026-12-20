@@ -45,10 +45,12 @@ input::-webkit-slider-thumb{appearance:none;background:var(--accent);border:2px 
 input::-moz-range-thumb{background:var(--accent);border:2px solid #162025;width:11px;height:11px;border-radius:50%}
 #markers{position:absolute;inset:9px 0;pointer-events:none;z-index:1}
 #markers span{position:absolute;width:2px;height:7px;background:#151b20}
+#markers .swap-marker{width:3px;height:13px;top:-3px;background:#ffb584;border-radius:2px}
 .row{gap:6px}
 .row button{color:var(--fg)}
 #toggle{background:var(--accent);color:#08241c;border-radius:50%;padding:10px;margin:0 2px}
 #toggle:hover{background:#aff3df}
+#toggle:disabled{background:var(--dim);opacity:.5;cursor:default}
 .clock{margin-left:10px;font:13px var(--mono);color:var(--dim)}
 .clock b{color:var(--fg)}
 #rates{margin-left:auto}
@@ -56,6 +58,7 @@ input::-moz-range-thumb{background:var(--accent);border:2px solid #162025;width:
 aside{contain:size;display:flex;flex-direction:column}
 aside section{padding:15px 18px}
 aside section+section{border-top:1px solid var(--edge)}
+.probe section{padding:0;border:0}
 h2{font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0;gap:5px}
 h2 span{letter-spacing:0;font:12px var(--mono);text-transform:none;color:#b8c5d0}
 .tool strong{font-size:14px;color:var(--accent)}
@@ -114,7 +117,20 @@ h2 span{letter-spacing:0;font:12px var(--mono);text-transform:none;color:#b8c5d0
 .warn,.probe .warn{color:#ffb584}
 .ok{color:var(--accent)}
 .contactHead{padding-top:14px;margin-top:12px;border-top:1px solid var(--edge)}
+#handover:not([hidden]){display:flex;align-items:center;gap:12px;padding:12px 16px;
+ background:#332820;color:#ffe9d9;border-block:1px solid #6f4a32;font-size:13px}
+#handover strong{color:#ffb584}
+#handover p{margin:4px 0 0}
+#confirmSwap{margin-left:auto;background:#ffb584;color:#291707;padding:10px 12px;font-weight:650}
+#confirmSwap:hover{background:#ffcbab}
+#confirmSwap:focus-visible{outline-color:#291707}
+#demoGuide p{color:#d4dee8;line-height:1.55}
+#phase{color:var(--accent)}
 @media(max-width:1024px){
  .experiment{flex-wrap:wrap;gap:6px 12px}
  #verdict{order:3;flex:0 0 100%}
+}
+@media(max-width:620px){
+ #handover:not([hidden]){display:block}
+ #confirmSwap{display:block;width:100%;margin-top:10px}
 }

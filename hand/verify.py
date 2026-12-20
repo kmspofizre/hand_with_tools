@@ -29,7 +29,7 @@ def _replay(path,run,items):
                             held=run.held[ix],bodies=run.bodies[ix],items=items[ix])
     os.replace(tmp,path)
 
-def evaluate_arm(run):
+def evaluate_arm(run, *, expected_exchanges=14):
     result=[]
     seq=[]
     for action,key,a,b in run.plan.intervals:
@@ -45,7 +45,7 @@ def evaluate_arm(run):
             evidence['ok']=bool(evidence['ok'] and errors[0]<.5 and errors[1]>30)
             result.append(evidence)
     changes=[tuple(v[:2]) for v in run.info['exchanges']]
-    ok=(len(seq)==14 and changes==seq and not run.info['errors'] and not run.held[-1]
+    ok=(len(seq)==expected_exchanges and changes==seq and not run.info['errors'] and not run.held[-1]
         and all(x['ok'] for x in result) and run.info['min_margin_deg']>0)
     return dict(ok=bool(ok),exchanges=result,plant=run.info)
 

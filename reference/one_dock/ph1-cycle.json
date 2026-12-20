@@ -1,0 +1,162 @@
+{
+  "key": "ph1",
+  "passed": true,
+  "checked": 53,
+  "failed": [],
+  "geometry_requested": true,
+  "measures": {
+    "stop": null,
+    "completed": [
+      [
+        "pick",
+        "PH1"
+      ],
+      [
+        "install",
+        1
+      ],
+      [
+        "install",
+        0
+      ],
+      [
+        "drop",
+        "PH1"
+      ]
+    ],
+    "duration_s": 87.17,
+    "max_torque_Nm": [
+      0.09868,
+      0.98066,
+      0.98066,
+      0.98066,
+      0.94169,
+      0.03478
+    ],
+    "saturated_s": [
+      0.0,
+      0.054,
+      0.008,
+      0.014,
+      0.0,
+      0.0
+    ],
+    "rate_N_mm": 5.0,
+    "mu": 0.12,
+    "samples": 4360,
+    "handover_s": null,
+    "final_part_errors_mm": [
+      0.03914,
+      0.10797,
+      0.10179,
+      0.00284,
+      0.0005,
+      0.00506
+    ],
+    "grille_error_mm": 0.039139636398295354,
+    "jaw_travel_mm": [
+      10.599751233771695,
+      10.600248766228304
+    ],
+    "fasteners": [
+      {
+        "screw": 1,
+        "peak_slot_mm": 0.00010285880494365075,
+        "final_error_mm": 0.0008877537739032612,
+        "turns": 6.998223661438499,
+        "thread_pitch_error_mm": 0.001785254460160958,
+        "peak_bit_error_mm": 0.21176113647566885,
+        "peak_nut_error_mm": 0.16153357301047955,
+        "peak_eye_error_mm": 0.12011166812099926,
+        "entry_mismatch_mm": 0.15987111945950194
+      },
+      {
+        "screw": 2,
+        "peak_slot_mm": 0.00010285880494365075,
+        "final_error_mm": 0.00013393491008576258,
+        "turns": 6.999731299166134,
+        "thread_pitch_error_mm": 0.0018727984245423546,
+        "peak_bit_error_mm": 0.14922793762114214,
+        "peak_nut_error_mm": 0.1606580870968572,
+        "peak_eye_error_mm": 0.11955769892940174,
+        "entry_mismatch_mm": 0.14230729410632495
+      }
+    ],
+    "washer_frames": 4360,
+    "washer_margins_mm": [
+      [
+        0,
+        "fan",
+        "mount",
+        0.0
+      ],
+      [
+        1,
+        "fan",
+        "mount",
+        0.0
+      ],
+      [
+        0,
+        "grille",
+        "other",
+        4.864974
+      ],
+      [
+        1,
+        "grille",
+        "other",
+        4.864893
+      ],
+      [
+        0,
+        "bridge0_body",
+        "support",
+        -0.014483
+      ],
+      [
+        1,
+        "bridge1_body",
+        "support",
+        -0.01865
+      ],
+      [
+        0,
+        "head0",
+        "other",
+        6.683795
+      ],
+      [
+        0,
+        "screw0",
+        "other",
+        0.683839
+      ],
+      [
+        1,
+        "head1",
+        "other",
+        6.706813
+      ],
+      [
+        1,
+        "screw1",
+        "other",
+        0.706856
+      ]
+    ],
+    "other_min_margin_mm": 0.683839,
+    "shaft_samples": [
+      {
+        "screw": 1,
+        "count": 15,
+        "peak_mm3": 0.0
+      },
+      {
+        "screw": 2,
+        "count": 16,
+        "peak_mm3": 0.0
+      }
+    ]
+  }
+}

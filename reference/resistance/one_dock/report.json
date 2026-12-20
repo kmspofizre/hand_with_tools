@@ -1,0 +1,58 @@
+{
+  "schema": "SO101-E-OneDock-v1",
+  "profile": "resistance",
+  "dock_deg": 106,
+  "radius_mm": 290,
+  "riser_mm": 140,
+  "tray_mm": [
+    -8,
+    125
+  ],
+  "trials": {
+    "ph1": {
+      "ok": true,
+      "spring_N_mm": 6,
+      "friction": 0.15,
+      "duration_s": 87.17,
+      "operations": 4,
+      "exchanges": 2,
+      "stop": null,
+      "handover_s": null,
+      "mujoco": "3.3.7",
+      "failed": [],
+      "checks": 53,
+      "feedback_checks": 36,
+      "shoulder_at_lock_Nm": 0.536565,
+      "wrist_at_lock_Nm": 0.980665,
+      "wrist_at_limit_ms": 47.0,
+      "sha256": {
+        ".npz": "6f31d5caa44a320495e98c54c34f887dfb7a4e761c2e602de7a52e9c54ad3caf",
+        ".json": "ed042ec6fb642889417fca8e2223bd9bdeac0f81dab60919b38ab26890c562de",
+        "-reaction.npz": "a90c88327a35cd3d7a366c3e3f187a60e366c21631650bd009cee52c1794d127"
+      }
+    },
+    "combo": {
+      "ok": true,
+      "spring_N_mm": 6,
+      "friction": 0.15,
+      "duration_s": 141.85,
+      "operations": 7,
+      "exchanges": 4,
+      "stop": null,
+      "handover_s": 53.682,
+      "mujoco": "3.3.7",
+      "failed": [],
+      "checks": 64,
+      "feedback_checks": 58,
+      "shoulder_at_lock_Nm": 0.553622,
+      "wrist_at_lock_Nm": 0.980665,
+      "wrist_at_limit_ms": 93.0,
+      "sha256": {
+        ".npz": "c4faba02ea225ec079892da597350d634f1372d40770ff2207db73e3f2d10578",
+        ".json": "b070a6e057ffd8e78eaa24a4b8ee188b8b72d988687f29477858ce85308506f6",
+        "-reaction.npz": "ea88b06c91d2f477df3173794cc1050366da04ec797f2e00e3f0514825366d97"
+      }
+    }
+  },
+  "ok": true
+}

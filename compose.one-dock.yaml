@@ -1,0 +1,8 @@
+# Use with compose.yaml. The regular E viewer can stay running on port 6090.
+name: hand-one-dock
+services:
+  workspace:
+    image: hand-with-tools:one-dock
+    environment:
+      HAND_SINGLE_DOCK: "1"
+      ROS_DOMAIN_ID: "70"

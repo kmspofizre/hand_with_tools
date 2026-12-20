@@ -9,3 +9,8 @@ out/
 .env.*
 repeat-*/
 .physics-*/
+
+# Only these checked print orders belong in the repository.
+!print/one-dock/SO101-E-A-MIN-7.zip
+!print/one-dock/SO101-E-B-MIN-12.zip
+!print/one-dock/SO101-E-ADD-5-FR1.zip

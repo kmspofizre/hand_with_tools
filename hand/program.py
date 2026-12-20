@@ -114,7 +114,7 @@ def transfer():
             yield .48,pt,0,(10.6 if i==1 else 17.),0,{}
 
 class Program:
-    def __init__(self, *, central=False, fork=False, final=False):
+    def __init__(self, *, central=False, fork=False, final=False, single=None):
         self.final=final
         self.spin_ramp=0.
         if final:
@@ -129,6 +129,13 @@ class Program:
         self.events=[]
         self.intervals=[]
         self.turn_offset=0.
+        self.handover_s=None
+        if single is not None:
+            if not final or single not in ("ph1","combo"):
+                raise ValueError("one dock needs the E shelf and a valid scenario")
+            self._one_dock(single)
+            self.duration=self.times[-1]
+            return
         self.exchange("PH1")
         self.job("Винты решётки", bolt(0,fork,shelf=final),bolt(1,fork,shelf=final))
         self.exchange("FR1")
@@ -151,6 +158,23 @@ class Program:
         self.exchange(None)
         self.duration=self.times[-1]
 
+    def _one_dock(self, demo):
+        # Both demos start with the fan, HEX screws and two bridges installed.
+        self.frames[0].items[:2]=PARK[:2]
+        if demo=="combo":
+            self.frames[0].items[GRILLE]=(*TRAY[:2],4.8)
+            self.exchange("FR1")
+            self.job("Уложить решётку", grip_item(GRILLE,central=True,boss=True),reverse=True)
+            self.exchange(None)
+            self.stage("Сменить инструмент и опоры дока")
+            self.push(1., self.frames[-1])
+            self.handover_s=self.times[-1]
+            self.push(1., self.frames[-1])
+        self.exchange("PH1")
+        for i in (1,0):
+            self.job(f"Вкрутить винт {i+1}",bolt(i,shelf=True),reverse=True)
+        self.exchange(None)
+
     def stage(self,title):
         self.stages.append(dict(name=title,start=self.times[-1]))
 
@@ -166,7 +190,7 @@ class Program:
     def exchange(self,tool):
         current=self.swaps.active
         self.stage(" → ".join(x for x in [current,tool] if x) if current and tool else
-                   "Взять PH1" if tool else "Вернуть PH1 в док")
+                   f"Взять {tool}" if tool else f"Вернуть {current} в док")
         self.joints(swing(0 if self.final else -28),2.75)
         for key,pick in [(current,False),(tool,True)]:
             if key is None:continue

@@ -4,3 +4,6 @@
 *.STL binary
 assets/print_E/MANIFEST.csv -text
 reference/*.json -text
+reference/one_dock/*.json -text
+reference/resistance/one_dock/*.json -text
+print/one-dock/*.zip binary

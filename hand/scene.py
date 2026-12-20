@@ -32,8 +32,16 @@ def color(i):
     if i in (4,5,39,58,59,65):return "283a4b"
     return "91a6b8"
 
-def build(*, final=False):
-    docks = bench_scene.DOCKS if final else DOCKS
+def _docks(final, single):
+    if single:
+        if not final:
+            raise ValueError("the single dock uses the final E layout")
+        return {k:bench_scene.DOCKS["PH1"] for k in ("PH1","FR1")}
+    return bench_scene.DOCKS if final else DOCKS
+
+
+def build(*, final=False, single=False):
+    docks = _docks(final, single)
     origin = bench_scene.origin if final else dock_origin
     parts=read_print()
     counts=Counter()
@@ -97,10 +105,15 @@ def build(*, final=False):
     for k,item in enumerate(master()):
         mesh(motor if item[0]==5 else wrist,f"master_{k}",item)
     for key,deg in docks.items():
-        anchor=ET.SubElement(world,"body",name=f"dock_{key}",pos=mm(origin(key)),quat=numbers(quat(rz(deg))))
-        if final:
+        shared = single and key == "FR1"
+        anchor=ET.SubElement(world,"body",name=f"dock_{key}",pos=mm(origin("PH1" if shared else key)),quat=numbers(quat(rz(deg))))
+        if final and not shared:
             box("riser_" + key, (25, 0, -70), (120, 160, 140), "d1a26d", anchor)
-        for k,it in enumerate(dock(key)):mesh(anchor,f"dock_{key}_{k}",it)
+        for k,it in enumerate(dock(key)):
+            # One wall, frame, pair of pads and riser. Two alternative pairs
+            # of supporting columns are shown at different times.
+            if not shared or it[0] in (37,38):
+                mesh(anchor,f"dock_{key}_{k}",it)
         housing=movable(key)
         shaft=movable(key+"_shaft")
         for i,p in enumerate(fr1() if key=="FR1" else driver(key)):
@@ -168,15 +181,16 @@ def build(*, final=False):
     for i,j,x,y0 in packed:
         pos=np.asarray([x-410.,(y+row)/2-y0,0.])-parts[i].minimum
         mesh(world,f"stock_{i}_{j}",(i,pos,ZERO),4)
-    if sum(counts.values())!=86 or any(counts[i]>p.quantity for i,p in parts.items()):
+    if sum(counts.values())!=(57 if single else 86) or any(counts[i]>p.quantity for i,p in parts.items()):
         raise ValueError(f"Incorrect part selection: {counts}")
     return root,counts
 
 class Bench:
-    def __init__(self, *, final=False):
+    def __init__(self, *, final=False, single=False):
+        self.single = single
         self.final = final
-        self.docks = bench_scene.DOCKS if final else DOCKS
-        root,self.used=build(final=final)
+        self.docks = _docks(final, single)
+        root,self.used=build(final=final, single=single)
         self.xml=ET.tostring(root,encoding="unicode")
         self.m=mj.MjModel.from_xml_string(self.xml)
         self.d=mj.MjData(self.m)
@@ -184,9 +198,21 @@ class Bench:
                   for i in range(self.m.nbody) if self.m.body_mocapid[i]>=0}
         self.tcp=np.zeros(3)
         self.limits=self.m.jnt_range[:5].copy()
+        if single:
+            self.variants = {}
+            for key in self.docks:
+                bodies = [key,key+"_shaft"] + (["plus","minus"] if key=="FR1" else [])
+                self.variants[key] = [i for i in range(self.m.ngeom)
+                    if self.m.body(self.m.geom_bodyid[i]).name in bodies or
+                    self.m.geom(i).name in (f"dock_{key}_4",f"dock_{key}_5")]
+
     def apply(self,p):
         d,m=self.d,self.m
         measured=getattr(p,'poses',{})
+        if self.single:
+            visible = "FR1" if p.demo=="combo" and not p.post_swap else "PH1"
+            for key, ids in self.variants.items():
+                m.geom_rgba[ids,3] = float(key==visible)
         d.qpos[:5]=p.q
         d.qpos[5]=p.drive
         d.ctrl[:]=d.qpos

@@ -14,7 +14,8 @@ def check(key):
         print(json.dumps(report,indent=2,default=lambda v:v.item()));return report['passed']
     test('feedback',cp.get('feedback',False))
     expected=[e for e in d['ops'] if e[0] in ('pick','drop')]
-    test('14 expected exchanges',len(expected)==14 and [[e['action'],e['tool']] for e in ev]==[e[:2] for e in expected])
+    count={'ph1':2, 'combo':4}.get(key,14)
+    test(f'{count} expected exchanges',len(expected)==count and [[e['action'],e['tool']] for e in ev]==[e[:2] for e in expected])
     if not ev:return finish()
     y=np.load(key+'-reaction.npz',allow_pickle=False)['samples']
     test('finite nonempty traces',len(y)>500 and np.isfinite(y).all())

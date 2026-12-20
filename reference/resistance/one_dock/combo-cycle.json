@@ -1,0 +1,175 @@
+{
+  "key": "combo",
+  "passed": true,
+  "checked": 64,
+  "failed": [],
+  "geometry_requested": true,
+  "measures": {
+    "stop": null,
+    "completed": [
+      [
+        "pick",
+        "FR1"
+      ],
+      [
+        "install",
+        4
+      ],
+      [
+        "drop",
+        "FR1"
+      ],
+      [
+        "pick",
+        "PH1"
+      ],
+      [
+        "install",
+        1
+      ],
+      [
+        "install",
+        0
+      ],
+      [
+        "drop",
+        "PH1"
+      ]
+    ],
+    "duration_s": 141.85,
+    "max_torque_Nm": [
+      0.11511,
+      0.98066,
+      0.95954,
+      0.98066,
+      0.98066,
+      0.05
+    ],
+    "saturated_s": [
+      0.0,
+      0.08,
+      0.0,
+      0.02,
+      0.093,
+      0.011
+    ],
+    "rate_N_mm": 6.0,
+    "mu": 0.15,
+    "samples": 7094,
+    "handover_s": 53.682,
+    "final_part_errors_mm": [
+      0.12759,
+      0.04255,
+      0.0669,
+      0.00284,
+      0.0005,
+      0.00507
+    ],
+    "grille_peak_mm": 79.91906077606501,
+    "grille_error_mm": 0.12758859092020147,
+    "jaw_travel_mm": [
+      4.174626314468716,
+      10.612189183611473
+    ],
+    "fasteners": [
+      {
+        "screw": 1,
+        "peak_slot_mm": 0.00010285880494365075,
+        "final_error_mm": 0.0008869233478834525,
+        "turns": 6.998225322290539,
+        "thread_pitch_error_mm": 0.0018017805809878579,
+        "peak_bit_error_mm": 0.21175931086130703,
+        "peak_nut_error_mm": 0.11411669322047416,
+        "peak_eye_error_mm": 0.13646939289438065,
+        "entry_mismatch_mm": 0.09717194334544957
+      },
+      {
+        "screw": 2,
+        "peak_slot_mm": 0.00010285880494365075,
+        "final_error_mm": 0.0001331043146379776,
+        "turns": 6.999732960357029,
+        "thread_pitch_error_mm": 0.0018605789872275305,
+        "peak_bit_error_mm": 0.14923319494774742,
+        "peak_nut_error_mm": 0.14844831643997644,
+        "peak_eye_error_mm": 0.11918094108089071,
+        "entry_mismatch_mm": 0.09952067038938411
+      }
+    ],
+    "washer_frames": 7094,
+    "washer_margins_mm": [
+      [
+        0,
+        "fan",
+        "mount",
+        0.0
+      ],
+      [
+        1,
+        "fan",
+        "mount",
+        0.0
+      ],
+      [
+        0,
+        "grille",
+        "other",
+        4.814575
+      ],
+      [
+        1,
+        "grille",
+        "other",
+        4.835756
+      ],
+      [
+        0,
+        "bridge0_body",
+        "support",
+        -0.02345
+      ],
+      [
+        1,
+        "bridge1_body",
+        "support",
+        -0.012062
+      ],
+      [
+        0,
+        "head0",
+        "other",
+        6.703967
+      ],
+      [
+        0,
+        "screw0",
+        "other",
+        0.704013
+      ],
+      [
+        1,
+        "head1",
+        "other",
+        6.706933
+      ],
+      [
+        1,
+        "screw1",
+        "other",
+        0.706979
+      ]
+    ],
+    "other_min_margin_mm": 0.704013,
+    "shaft_samples": [
+      {
+        "screw": 1,
+        "count": 14,
+        "peak_mm3": 0.0
+      },
+      {
+        "screw": 2,
+        "count": 15,
+        "peak_mm3": 0.0
+      }
+    ]
+  }
+}

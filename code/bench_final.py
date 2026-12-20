@@ -6,6 +6,7 @@ from pathlib import Path
 from hand import geometry as g,program as p,plant as pl,verify,scene as sc,world
 import mujoco as mj
 S=Path(os.environ['S'])
+DEMO=sys.argv[8] if sys.argv[8] in ('ph1','combo') else None
 R,H,ph1,a,hex,xtr,ytr=map(float,sys.argv[1:8])
 g.DOCKS.update(PH1=ph1,FR1=a,HEX=hex)
 origin=g.dock_origin
@@ -72,6 +73,7 @@ def blocks(root):
  w=root.find('worldbody')
  board(root)
  for key in g.DOCKS:
+  if DEMO and key!='PH1':continue
   pos=g.dock_origin(key)+g.rz(g.DOCKS[key])@[25,0,-H/2]
   ET.SubElement(w,'geom',name='riser_'+key,group='1',type='box',pos=sc.mm(pos),size=sc.mm([60.,80.,H/2]),quat=sc.numbers(sc.quat(g.rz(g.DOCKS[key]))),contype="8",conaffinity="5")
  # Screw heads rest against the wood, and the two lips restrain them on withdrawal.
@@ -205,6 +207,10 @@ class RunAll(Rig):
  def initialize(self,m,d,catch):
   super().initialize(m,d,catch)
   self.logged=0
+  if DEMO:
+   from single_setup import OneDock
+   self.station=OneDock(self,d,catch,DEMO)
+   self.startpark={0:0.,1:0.}
  def before(self,t,d,catch,seg):
   if seg and seg[0]=='install':self.startpark.pop(seg[1],None)
   if self.logged!=self.checkpoint:
@@ -243,24 +249,25 @@ class RunAll(Rig):
 from dynamic_final import Reaction
 from solve_final import simulate
 reaction=Reaction()
-u=p.Program(final=True)
-base_t=next(s["start"] for s in u.stages if s["name"]=="Перенос А → Б")
+u=p.Program(final=True,single=DEMO)
+if not DEMO:
+ base_t=next(s["start"] for s in u.stages if s["name"]=="Перенос А → Б")
 
-def tune(u,dx=.95,dy=2.4,xb=1.2,yb=.5):
+ def tune(u,dx=.95,dy=2.4,xb=1.2,yb=.5):
+  for t,f in zip(u.times,u.frames):
+   t=t-base_t+418.94
+   if 444<t<446.5 or 448<t<453.5:
+    x,y,z,a=f.tcp
+    f.tcp=(x+dx,y+dy,z,a) if t<446.5 else (x+xb,y+yb,z,a)
+    f.q=g.ik(*f.tcp)
+
+ tune(u,.85,2.31,.75,-.75)
  for t,f in zip(u.times,u.frames):
   t=t-base_t+418.94
-  if 444<t<446.5 or 448<t<453.5:
+  if (432.85<t<433.9 or 439.8<t<440.9):
    x,y,z,a=f.tcp
-   f.tcp=(x+dx,y+dy,z,a) if t<446.5 else (x+xb,y+yb,z,a)
+   f.tcp=x,y-1.90,z,a
    f.q=g.ik(*f.tcp)
-
-tune(u,.85,2.31,.75,-.75)
-for t,f in zip(u.times,u.frames):
- t=t-base_t+418.94
- if (432.85<t<433.9 or 439.8<t<440.9):
-  x,y,z,a=f.tcp
-  f.tcp=x,y-1.90,z,a
-  f.q=g.ik(*f.tcp)
 
 
 base=S
@@ -296,6 +303,7 @@ def reparam(plan,rpm,ramp,scale=1.):
    if d!=1.30:d=round(d*1.0,2)
   new.append(round(new[-1]+d,4))
  def convert(t):return np.interp(t,old,new).item()
+ if plan.handover_s is not None:plan.handover_s=convert(plan.handover_s)
  for stage in plan.stages:stage['start']=convert(stage['start'])
  plan.intervals=[(act,key,convert(a),convert(b)) for act,key,a,b in plan.intervals]
  plan.times=new
@@ -313,36 +321,37 @@ inspect_times(u)
 # Only the trajectory changes. The stop positions and tolerances stay fixed.
 release_height_mm = 0.08
 settle_s = 0.06
-for part,rest in zip((p.LEFT,p.RIGHT),g.REST):
- start,end=next((a,b) for op,k,a,b in u.intervals if op=='remove' and k==part)
- points=[i for i,(t,f) in enumerate(zip(u.times,u.frames))
-         if start<t<end and f.tcp is not None and np.allclose(f.tcp[:3],rest)]
- if len(points)!=2 or points[1]!=points[0]+1:
-  raise ValueError(f"Unexpected bridge release waypoints for part {part}")
- if part==p.LEFT:
-  for i in points:
-   f=u.frames[i]
-   x,y,z,yaw=f.tcp
-   f.tcp=(x,y,z+release_height_mm,yaw)
-   f.q=g.ik(*f.tcp)
- else:
-  i=points[0]
-  if u.times[i]+settle_s>=u.times[i+1]:raise ValueError("Invalid settling time")
-  u.times.insert(i+1,u.times[i]+settle_s)
-  u.frames.insert(i+1,u.frames[i])
+if not DEMO:
+ for part,rest in zip((p.LEFT,p.RIGHT),g.REST):
+  start,end=next((a,b) for op,k,a,b in u.intervals if op=='remove' and k==part)
+  points=[i for i,(t,f) in enumerate(zip(u.times,u.frames))
+          if start<t<end and f.tcp is not None and np.allclose(f.tcp[:3],rest)]
+  if len(points)!=2 or points[1]!=points[0]+1:
+   raise ValueError(f"Unexpected bridge release waypoints for part {part}")
+  if part==p.LEFT:
+   for i in points:
+    f=u.frames[i]
+    x,y,z,yaw=f.tcp
+    f.tcp=(x,y,z+release_height_mm,yaw)
+    f.q=g.ik(*f.tcp)
+  else:
+   i=points[0]
+   if u.times[i]+settle_s>=u.times[i+1]:raise ValueError("Invalid settling time")
+   u.times.insert(i+1,u.times[i]+settle_s)
+   u.frames.insert(i+1,u.frames[i])
 
-# Offset of the two released posts on their flat resting points.
-# Centre return path on each socket before lowering it.
-for t,f in zip(u.times,u.frames):
- if f.tcp is None:continue
- dx=dy=0.
- if 492.5<t<496.4:dx=float(os.getenv('DX_R','0.16'))
- if 503.1<t<506.9:dx=float(os.getenv('DX_L','-0.19'))
- if 513.7<t<515.8:dx=.0;dy=-.04
- if dx or dy:
-  x,y,z,a=f.tcp
-  f.tcp=x+dx,y+dy,z,a
-  f.q=g.ik(*f.tcp)
+ # Offset of the two released posts on their flat resting points.
+ # Centre return path on each socket before lowering it.
+ for t,f in zip(u.times,u.frames):
+  if f.tcp is None:continue
+  dx=dy=0.
+  if 492.5<t<496.4:dx=float(os.getenv('DX_R','0.16'))
+  if 503.1<t<506.9:dx=float(os.getenv('DX_L','-0.19'))
+  if 513.7<t<515.8:dx=.0;dy=-.04
+  if dx or dy:
+   x,y,z,a=f.tcp
+   f.tcp=x+dx,y+dy,z,a
+   f.q=g.ik(*f.tcp)
 
 from hand import contact,handling
 _bridge_orig=handling._bridge
@@ -365,7 +374,14 @@ result['return_trim_mm']=[float(os.getenv('DX_R','0.16')),float(os.getenv('DX_L'
 result['coupled']=reaction.finish(str(base/sys.argv[8]))
 result.update(extra_mass_kg=st.extra,rings_mm=[7,3.2,1.0],park=g.PARK,nominal=[PH,HEX,TOP,TH],contacts=st.counts,forces=st.peaks,results=st.events,drift=st.errs,ops=u.intervals,stages=u.stages)
 print(result,flush=True)
-if not result['stop'] and len(st.completed)==30:
+if DEMO:
+ result.update(demo=DEMO,handover_s=u.handover_s,manual_swap=st.station.swapped)
+ if result['ok']:
+  checks=verify.evaluate_arm(run,expected_exchanges=4 if DEMO=='combo' else 2)
+  result['lock']=checks['ok']
+  result['all_checks']=checks
+  result['ok']=bool(checks['ok'] and st.station.swapped==(DEMO=='combo'))
+elif not result['stop'] and len(st.completed)==30:
  checks=verify.evaluate_arm(run);result['lock']=checks['ok'];result['all_checks']=checks
  mid=next(r[3] for r in u.intervals if r[:2]==('remove',7))+.6
  result['liftstats']=st.result(mid)

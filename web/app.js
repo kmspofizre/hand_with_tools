@@ -32,7 +32,7 @@ function progress(t, d) {
 
 function showStages(s) {
   const box = $('stages');
-  const signature = JSON.stringify([s.stages,s.duration]);
+  const signature = JSON.stringify([s.stages,s.duration,s.handover_s]);
   if (lastStages !== signature) {
     lastStages=signature;
     box.replaceChildren();
@@ -50,6 +50,12 @@ function showStages(s) {
         $('markers').append(tick);
       }
     });
+    if (s.handover_s!=null) {
+      const marker=document.createElement('span');
+      marker.className='swap-marker';
+      marker.style.left=(100*s.handover_s/s.duration)+'%';
+      $('markers').append(marker);
+    }
   }
   $('num').textContent = pad(s.stage+1)+' / '+pad(s.stages.length);
   const active = box.children[s.stage];
@@ -58,6 +64,34 @@ function showStages(s) {
   active.setAttribute('aria-current','step');
   const a=active.getBoundingClientRect(), b=box.getBoundingClientRect();
   if (a.bottom>b.bottom || a.top<b.top) box.scrollTop += a.top-b.top-(b.height-a.height)/2;
+}
+
+function showDemo(s) {
+  const demo=!!s.single_dock, waiting=!!s.awaiting_swap;
+  const combo=demo && s.trial==='combo';
+  const title=demo?'Один док':'Смена насадок';
+  if ($('project').textContent!==title) {
+    $('project').textContent=title;
+    document.title='SO-101 · '+title;
+    $('docks').textContent=demo?'Док':'Доки';
+  }
+  $('contactTest').hidden=demo;
+  $('demoGuide').hidden=!demo;
+  $('handover').hidden=!waiting;
+  $('toggle').disabled=waiting;
+  $('toggle').title=waiting?'Сначала подтвердите замену':'Запуск или пауза · Пробел';
+  $('inspect').hidden=s.trial==='plan' || (demo && (!combo || waiting));
+  $('inspect').textContent=combo?'К замене':s.trial==='lift' || s.passed?'К переносу':'К остановке';
+  $('inspect').title=combo?'Перейти к ручной замене в доке':'Показать перенос или последнюю операцию';
+  if (!demo) return;
+  $('phase').textContent=combo && !s.post_swap?'FR1 → PH1':'PH1';
+  $('demoText').textContent=!combo
+    ? 'PH1 в доке, решётка на опорах. Рука ставит два винта с полки и возвращает отвёртку.'
+    : waiting
+      ? 'Рука вернула FR1 и отошла от дока. После подтверждения запись продолжится с PH1.'
+      : s.post_swap
+        ? 'Замена подтверждена. Рука ставит два винта с полки и возвращает PH1 в док.'
+        : 'Рука переносит решётку с лотка на опоры и возвращает FR1. В '+clock(s.handover_s)+' запись остановится для ручной замены.';
 }
 
 function render(s) {
@@ -77,16 +111,15 @@ function render(s) {
   $('trial').value=s.trial;
   $('verdict').textContent=s.note;
   $('verdict').className=s.passed===false?'warn':s.passed?'ok':'';
-  $('mode').textContent=s.view==='inventory'?'Печать · 68 STL / 108 деталей':s.trial==='plan'?'Только кинематика':s.source==='reference'?'Эталонная запись MuJoCo':'Локальный расчёт MuJoCo';
+  $('mode').textContent=s.view==='inventory'?(s.single_dock ? 'Полный комплект E · допечатка для этого сценария — '+(s.trial==='combo'?'12':'7')+' деталей' : 'Печать · 68 STL / 108 деталей'):s.trial==='plan'?'Только кинематика':s.source==='reference'?'Эталонная запись MuJoCo':'Локальный расчёт MuJoCo';
   $('moment').textContent=s.torque===null?'—':fmt(s.torque,2)+' Н·м';
   $('moment').className=s.torque>=0.981?'warn':'';
-  $('inspect').hidden=s.trial==='plan';
-  $('inspect').textContent=s.trial==='lift' || s.passed?'К переносу':'К остановке';
-  $('toggle').setAttribute('aria-label',s.playing ? 'Пауза' : 'Запуск');
+  showDemo(s);
+  $('toggle').setAttribute('aria-label',s.awaiting_swap ? 'Ожидание замены' : s.playing ? 'Пауза' : 'Запуск');
   $('playIcon').setAttribute('d',s.playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4v16l13-8z');
   $('tool').textContent = tools[s.tool] || 'Без насадки';
   $('end').textContent = clock(s.duration);
-  if (!scrubbing) progress(s.time,s.duration);
+  if (!scrubbing || s.awaiting_swap) progress(s.time,s.duration);
   for (const btn of $('views').children) btn.setAttribute('aria-pressed', btn.dataset.view===s.view);
   for (const btn of $('rates').children) btn.setAttribute('aria-pressed', +btn.dataset.rate===s.speed);
   showStages(s);
@@ -185,9 +218,19 @@ function step(direction) {
   command('seek',state.stages[n].start);
 }
 $('trial').onchange=event=>command('trial',event.target.value);
+$('confirmSwap').onclick=()=>{
+  if (!state?.awaiting_swap) return;
+  if (state.view==='docks') command('view','overview');
+  command('confirm_swap');
+};
 $('inspect').onclick=()=>{
   if (!state) return;
   command('pause');
+  if (state.handover_s!=null) {
+    command('view','docks');
+    command('seek',state.handover_s);
+    return;
+  }
   if (['nominal','resistance'].includes(state.trial) && state.passed) {
     const stage = state.stages.find(step=>step.name==='Перенос А → Б');
     command('view','work');
@@ -213,7 +256,7 @@ seek.oninput=() => {
 };
 seek.onchange=seek.onblur=seek.onpointercancel=() => {scrubbing=false;};
 document.addEventListener('keydown', e => {
-  if (e.target.closest('button,input') || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  if (e.target.closest('button,input,select') || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
   if (e.code==='Space') {e.preventDefault(); $('toggle').click();}
   if (e.code==='ArrowRight') step(1);
   if (e.code==='ArrowLeft') step(-1);
